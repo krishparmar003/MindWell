@@ -1,0 +1,262 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-parchment text-warmtext;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  * { box-sizing: border-box; }
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* ── Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D8D3CA; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #bfb9b0; }
+
+/* ── Glass morphism card ─────────────────────── */
+.glass {
+  background: rgba(255, 254, 249, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 254, 249, 0.6);
+}
+.glass-dark {
+  background: rgba(45, 112, 102, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* ── Gradient text ───────────────────────────── */
+.text-gradient-sage {
+  background: linear-gradient(135deg, #2D7066 0%, #5AADA0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-gradient-warm {
+  background: linear-gradient(135deg, #E8A030 0%, #D97B7B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Button styles ───────────────────────────── */
+.btn-primary {
+  @apply relative overflow-hidden px-6 py-3 rounded-2xl font-semibold text-sm text-white transition-all duration-200;
+  background: linear-gradient(135deg, #2D7066 0%, #4A9089 100%);
+  box-shadow: 0 4px 16px rgba(45,112,102,0.30), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(45,112,102,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(rgba(255,255,255,0.08), transparent);
+}
+
+/* ── Input styles ────────────────────────────── */
+.input-field {
+  @apply w-full rounded-2xl px-4 py-3 text-sm text-warmtext outline-none transition-all duration-200;
+  background: rgba(240, 235, 225, 0.6);
+  border: 1.5px solid transparent;
+}
+.input-field:focus {
+  background: rgba(255,254,249,0.95);
+  border-color: rgba(45,112,102,0.35);
+  box-shadow: 0 0 0 4px rgba(45,112,102,0.08);
+}
+.input-field::placeholder { color: #a8a29e; }
+
+/* ── Auth background blobs ───────────────────── */
+.auth-blob-1 {
+  position: absolute;
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(45,112,102,0.18) 0%, transparent 70%);
+  border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
+  animation: blob-morph 14s ease-in-out infinite;
+  pointer-events: none;
+}
+.auth-blob-2 {
+  position: absolute;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(232,160,48,0.14) 0%, transparent 70%);
+  border-radius: 40% 60% 54% 46% / 48% 56% 44% 52%;
+  animation: blob-morph 18s ease-in-out 4s infinite;
+  pointer-events: none;
+}
+.auth-blob-3 {
+  position: absolute;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(139,115,192,0.12) 0%, transparent 70%);
+  border-radius: 55% 45% 62% 38% / 52% 48% 52% 48%;
+  animation: blob-morph 22s ease-in-out 8s infinite;
+  pointer-events: none;
+}
+@keyframes blob-morph {
+  0%,100% { border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%; }
+  25%     { border-radius: 40% 60% 54% 46% / 48% 56% 44% 52%; }
+  50%     { border-radius: 55% 45% 38% 62% / 42% 58% 42% 58%; }
+  75%     { border-radius: 46% 54% 60% 40% / 54% 38% 62% 46%; }
+}
+
+/* ── Floating particles ──────────────────────── */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.5;
+}
+@keyframes float-particle {
+  0%,100% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
+  50%     { transform: translateY(-24px) rotate(180deg); opacity: 0.9; }
+}
+
+/* ── Chat message bubbles ────────────────────── */
+.bubble-user {
+  background: linear-gradient(135deg, #2D7066 0%, #4A9089 100%);
+  box-shadow: 0 4px 16px rgba(45,112,102,0.22);
+}
+.bubble-ai {
+  background: rgba(255,254,249,0.95);
+  box-shadow: 0 2px 12px rgba(30,27,22,0.07);
+  border: 1px solid rgba(229,225,217,0.8);
+}
+
+/* ── AI avatar pulse ─────────────────────────── */
+.ai-avatar {
+  background: linear-gradient(135deg, #2D7066 0%, #8B73C0 100%);
+  box-shadow: 0 0 0 3px rgba(45,112,102,0.12);
+}
+.ai-avatar-ring {
+  position: absolute; inset: -3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(45,112,102,0.3), rgba(139,115,192,0.3));
+  animation: spin-slow 4s linear infinite;
+}
+
+/* ── Waveform (voice speaking) ───────────────── */
+.waveform {
+  display: flex; align-items: center; gap: 3px; height: 20px;
+}
+.waveform span {
+  display: inline-block; width: 3px;
+  background: white; border-radius: 2px;
+  animation: wave-bar 1.2s ease-in-out infinite;
+}
+.waveform span:nth-child(1) { animation-delay: 0s;    height: 8px; }
+.waveform span:nth-child(2) { animation-delay: 0.15s; height: 16px; }
+.waveform span:nth-child(3) { animation-delay: 0.30s; height: 12px; }
+.waveform span:nth-child(4) { animation-delay: 0.45s; height: 18px; }
+.waveform span:nth-child(5) { animation-delay: 0.60s; height: 10px; }
+@keyframes wave-bar {
+  0%,100% { transform: scaleY(0.4); }
+  50%     { transform: scaleY(1); }
+}
+
+/* ── Breathing circle ────────────────────────── */
+.breathe-ring {
+  box-shadow: 0 0 0 8px rgba(45,112,102,0.08), 0 0 40px rgba(45,112,102,0.15);
+}
+
+/* ── Mood bar chart ──────────────────────────── */
+.mood-bar {
+  background: linear-gradient(to top, rgba(45,112,102,0.2), transparent);
+  transition: height 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.mood-bar.high  { background: linear-gradient(to top, #2D7066, #5AADA0); }
+.mood-bar.mid   { background: linear-gradient(to top, #E8A030, #F5C870); }
+.mood-bar.low   { background: linear-gradient(to top, #C4746B, #E0988E); }
+
+/* ── Insight stat card ───────────────────────── */
+.stat-card {
+  position: relative; overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(145deg, rgba(255,255,255,0.45) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ── Technique cards ─────────────────────────── */
+.technique-card {
+  position: relative; overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16,1,0.3,1), box-shadow 0.2s;
+}
+.technique-card:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 12px 32px rgba(30,27,22,0.14);
+}
+.technique-card:active { transform: scale(0.97); }
+.technique-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(145deg, rgba(255,255,255,0.35) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* ── Nav active pill ─────────────────────────── */
+.nav-active {
+  position: relative;
+  background: linear-gradient(135deg, rgba(45,112,102,0.12) 0%, rgba(45,112,102,0.06) 100%);
+  color: #2D7066;
+}
+.nav-active::before {
+  content: '';
+  position: absolute; left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 3px; height: 60%; border-radius: 0 4px 4px 0;
+  background: linear-gradient(to bottom, #2D7066, #5AADA0);
+}
+
+/* ── Mobile nav glow ─────────────────────────── */
+.mobile-nav-active {
+  color: #2D7066;
+  position: relative;
+}
+.mobile-nav-active::after {
+  content: '';
+  position: absolute; bottom: -2px; left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 4px; border-radius: 50%;
+  background: #2D7066;
+}
+
+/* ── Progress step dots ──────────────────────── */
+.step-dot-active {
+  background: linear-gradient(135deg, #2D7066, #5AADA0);
+  box-shadow: 0 0 8px rgba(45,112,102,0.4);
+}
+
+/* ── Shimmer loading ─────────────────────────── */
+.shimmer-bg {
+  background: linear-gradient(90deg, #EFEBe2 25%, #FAF7F2 50%, #EFEBe2 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ── Fade phrase (mindfulness) ───────────────── */
+@keyframes fade-phrase {
+  0%,15%   { opacity: 0; transform: translateY(6px); }
+  25%,75%  { opacity: 1; transform: translateY(0); }
+  85%,100% { opacity: 0; transform: translateY(-6px); }
+}
+.animate-fade-phrase {
+  animation: fade-phrase 7s ease-in-out infinite;
+}
