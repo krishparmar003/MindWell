@@ -1,0 +1,28 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite3
+.pytest_cache/
+
+# node / vite
+node_modules/
+dist/
+.vite/
+
+# hosting
+.vercel/
+
+# editor / os
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+*.log
