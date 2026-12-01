@@ -34,7 +34,7 @@ export default function VoiceButton({ state, onPress, disabled }: Props) {
   if (state === 'speaking') {
     return (
       <button onClick={onPress} className={base}
-        style={{ background: 'linear-gradient(135deg, #2D7066, #4A9089)', boxShadow: '0 4px 12px rgba(45,112,102,0.3)' }}
+        style={{ background: 'linear-gradient(135deg, #56748f, #6b86a3)', boxShadow: '0 4px 12px rgba(86,116,143,0.3)' }}
         title="Stop speaking">
         <div className="waveform">
           {[1, 2, 3, 4, 5].map((i) => <span key={i} />)}

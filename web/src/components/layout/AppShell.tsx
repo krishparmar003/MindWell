@@ -38,7 +38,7 @@ const navItems = [
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex h-screen overflow-hidden" style={{ background: 'linear-gradient(160deg, #FAF7F2 0%, #EEF6F4 100%)' }}>
+    <div className="flex h-screen overflow-hidden" style={{ background: 'linear-gradient(160deg, #FAF7F2 0%, #f0f3f7 100%)' }}>
 
       {/* Desktop sidebar */}
       <aside className="hidden md:flex flex-col w-56 flex-shrink-0"
@@ -47,7 +47,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <div className="px-5 pt-6 pb-4">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: 'linear-gradient(135deg, #2D7066 0%, #8B73C0 100%)', boxShadow: '0 4px 12px rgba(45,112,102,0.28)' }}>
+              style={{ background: 'linear-gradient(135deg, #56748f 0%, #8B73C0 100%)', boxShadow: '0 4px 12px rgba(86,116,143,0.28)' }}>
               <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
                 <ellipse cx="16" cy="10" rx="5" ry="9" fill="rgba(255,255,255,0.9)" transform="rotate(-15 16 16)" />
                 <ellipse cx="16" cy="10" rx="5" ry="9" fill="rgba(255,255,255,0.7)" transform="rotate(15 16 16)" />
@@ -55,7 +55,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               </svg>
             </div>
             <div>
-              <span className="font-display font-semibold text-warmtext text-base">MindCare</span>
+              <span className="font-display font-semibold text-warmtext text-base">MindWell</span>
               <p style={{ fontSize: '10px', lineHeight: '1.3' }} className="text-muted">your companion</p>
             </div>
           </div>
@@ -86,7 +86,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         {/* Bottom tagline */}
         <div className="mt-auto px-5 py-5">
           <div className="rounded-2xl px-4 py-3"
-            style={{ background: 'linear-gradient(135deg, rgba(45,112,102,0.09) 0%, rgba(139,115,192,0.06) 100%)' }}>
+            style={{ background: 'linear-gradient(135deg, rgba(86,116,143,0.09) 0%, rgba(139,115,192,0.06) 100%)' }}>
             <p className="text-xs text-sage-dark font-medium leading-relaxed">
               You showed up today. That matters.
             </p>

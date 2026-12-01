@@ -28,7 +28,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen relative overflow-hidden flex items-center justify-center px-4"
-      style={{ background: 'linear-gradient(160deg, #FAF7F2 0%, #EEF6F4 50%, #F5F0EB 100%)' }}>
+      style={{ background: 'linear-gradient(160deg, #FAF7F2 0%, #f0f3f7 50%, #F5F0EB 100%)' }}>
 
       {/* Animated background blobs */}
       <div className="auth-blob-1" style={{ top: '-80px', left: '-120px' }} />
@@ -38,8 +38,8 @@ export default function LoginPage() {
       {/* Floating decorative elements */}
       <div className="absolute top-16 right-16 animate-float opacity-30 pointer-events-none">
         <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-          <ellipse cx="24" cy="14" rx="8" ry="13" fill="#2D7066" transform="rotate(-20 24 24)" />
-          <ellipse cx="24" cy="14" rx="8" ry="13" fill="#4A9089" transform="rotate(20 24 24)" />
+          <ellipse cx="24" cy="14" rx="8" ry="13" fill="#56748f" transform="rotate(-20 24 24)" />
+          <ellipse cx="24" cy="14" rx="8" ry="13" fill="#6b86a3" transform="rotate(20 24 24)" />
         </svg>
       </div>
       <div className="absolute bottom-24 left-12 animate-float-d1 opacity-25 pointer-events-none">
@@ -60,7 +60,7 @@ export default function LoginPage() {
         {/* Logo mark */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4 mx-auto"
-            style={{ background: 'linear-gradient(135deg, #2D7066 0%, #8B73C0 100%)', boxShadow: '0 8px 24px rgba(45,112,102,0.3)' }}>
+            style={{ background: 'linear-gradient(135deg, #56748f 0%, #8B73C0 100%)', boxShadow: '0 8px 24px rgba(86,116,143,0.3)' }}>
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
               <ellipse cx="16" cy="9" rx="5" ry="8" fill="rgba(255,255,255,0.9)" transform="rotate(-15 16 16)" />
               <ellipse cx="16" cy="9" rx="5" ry="8" fill="rgba(255,255,255,0.7)" transform="rotate(15 16 16)" />

@@ -29,7 +29,7 @@
   border: 1px solid rgba(255, 254, 249, 0.6);
 }
 .glass-dark {
-  background: rgba(45, 112, 102, 0.88);
+  background: rgba(86, 116, 143, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255,255,255,0.12);
@@ -37,7 +37,7 @@
 
 /* ── Gradient text ───────────────────────────── */
 .text-gradient-sage {
-  background: linear-gradient(135deg, #2D7066 0%, #5AADA0 100%);
+  background: linear-gradient(135deg, #56748f 0%, #8aa3bd 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -52,12 +52,12 @@
 /* ── Button styles ───────────────────────────── */
 .btn-primary {
   @apply relative overflow-hidden px-6 py-3 rounded-2xl font-semibold text-sm text-white transition-all duration-200;
-  background: linear-gradient(135deg, #2D7066 0%, #4A9089 100%);
-  box-shadow: 0 4px 16px rgba(45,112,102,0.30), inset 0 1px 0 rgba(255,255,255,0.15);
+  background: linear-gradient(135deg, #56748f 0%, #6b86a3 100%);
+  box-shadow: 0 4px 16px rgba(86,116,143,0.30), inset 0 1px 0 rgba(255,255,255,0.15);
 }
 .btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(45,112,102,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+  box-shadow: 0 8px 24px rgba(86,116,143,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
 }
 .btn-primary:active { transform: translateY(0); }
 .btn-primary::after {
@@ -74,8 +74,8 @@
 }
 .input-field:focus {
   background: rgba(255,254,249,0.95);
-  border-color: rgba(45,112,102,0.35);
-  box-shadow: 0 0 0 4px rgba(45,112,102,0.08);
+  border-color: rgba(86,116,143,0.35);
+  box-shadow: 0 0 0 4px rgba(86,116,143,0.08);
 }
 .input-field::placeholder { color: #a8a29e; }
 
@@ -83,7 +83,7 @@
 .auth-blob-1 {
   position: absolute;
   width: 380px; height: 380px;
-  background: radial-gradient(circle, rgba(45,112,102,0.18) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(86,116,143,0.18) 0%, transparent 70%);
   border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
   animation: blob-morph 14s ease-in-out infinite;
   pointer-events: none;
@@ -125,8 +125,8 @@
 
 /* ── Chat message bubbles ────────────────────── */
 .bubble-user {
-  background: linear-gradient(135deg, #2D7066 0%, #4A9089 100%);
-  box-shadow: 0 4px 16px rgba(45,112,102,0.22);
+  background: linear-gradient(135deg, #56748f 0%, #6b86a3 100%);
+  box-shadow: 0 4px 16px rgba(86,116,143,0.22);
 }
 .bubble-ai {
   background: rgba(255,254,249,0.95);
@@ -136,13 +136,13 @@
 
 /* ── AI avatar pulse ─────────────────────────── */
 .ai-avatar {
-  background: linear-gradient(135deg, #2D7066 0%, #8B73C0 100%);
-  box-shadow: 0 0 0 3px rgba(45,112,102,0.12);
+  background: linear-gradient(135deg, #56748f 0%, #8B73C0 100%);
+  box-shadow: 0 0 0 3px rgba(86,116,143,0.12);
 }
 .ai-avatar-ring {
   position: absolute; inset: -3px;
   border-radius: 50%;
-  background: linear-gradient(135deg, rgba(45,112,102,0.3), rgba(139,115,192,0.3));
+  background: linear-gradient(135deg, rgba(86,116,143,0.3), rgba(139,115,192,0.3));
   animation: spin-slow 4s linear infinite;
 }
 
@@ -167,15 +167,15 @@
 
 /* ── Breathing circle ────────────────────────── */
 .breathe-ring {
-  box-shadow: 0 0 0 8px rgba(45,112,102,0.08), 0 0 40px rgba(45,112,102,0.15);
+  box-shadow: 0 0 0 8px rgba(86,116,143,0.08), 0 0 40px rgba(86,116,143,0.15);
 }
 
 /* ── Mood bar chart ──────────────────────────── */
 .mood-bar {
-  background: linear-gradient(to top, rgba(45,112,102,0.2), transparent);
+  background: linear-gradient(to top, rgba(86,116,143,0.2), transparent);
   transition: height 0.8s cubic-bezier(0.16,1,0.3,1);
 }
-.mood-bar.high  { background: linear-gradient(to top, #2D7066, #5AADA0); }
+.mood-bar.high  { background: linear-gradient(to top, #56748f, #8aa3bd); }
 .mood-bar.mid   { background: linear-gradient(to top, #E8A030, #F5C870); }
 .mood-bar.low   { background: linear-gradient(to top, #C4746B, #E0988E); }
 
@@ -210,20 +210,20 @@
 /* ── Nav active pill ─────────────────────────── */
 .nav-active {
   position: relative;
-  background: linear-gradient(135deg, rgba(45,112,102,0.12) 0%, rgba(45,112,102,0.06) 100%);
-  color: #2D7066;
+  background: linear-gradient(135deg, rgba(86,116,143,0.12) 0%, rgba(86,116,143,0.06) 100%);
+  color: #56748f;
 }
 .nav-active::before {
   content: '';
   position: absolute; left: 0; top: 50%;
   transform: translateY(-50%);
   width: 3px; height: 60%; border-radius: 0 4px 4px 0;
-  background: linear-gradient(to bottom, #2D7066, #5AADA0);
+  background: linear-gradient(to bottom, #56748f, #8aa3bd);
 }
 
 /* ── Mobile nav glow ─────────────────────────── */
 .mobile-nav-active {
-  color: #2D7066;
+  color: #56748f;
   position: relative;
 }
 .mobile-nav-active::after {
@@ -231,13 +231,13 @@
   position: absolute; bottom: -2px; left: 50%;
   transform: translateX(-50%);
   width: 4px; height: 4px; border-radius: 50%;
-  background: #2D7066;
+  background: #56748f;
 }
 
 /* ── Progress step dots ──────────────────────── */
 .step-dot-active {
-  background: linear-gradient(135deg, #2D7066, #5AADA0);
-  box-shadow: 0 0 8px rgba(45,112,102,0.4);
+  background: linear-gradient(135deg, #56748f, #8aa3bd);
+  box-shadow: 0 0 8px rgba(86,116,143,0.4);
 }
 
 /* ── Shimmer loading ─────────────────────────── */

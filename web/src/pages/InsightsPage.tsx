@@ -17,9 +17,9 @@ const TRIGGER_LABELS: Record<string, string> = {
 const TRIGGER_COLORS: Record<string, string> = {
   work_stress: 'rgba(232,160,48,0.12)',
   loneliness: 'rgba(139,115,192,0.12)',
-  family: 'rgba(45,112,102,0.10)',
+  family: 'rgba(86,116,143,0.10)',
   anxiety: 'rgba(196,116,107,0.12)',
-  default: 'rgba(74,144,137,0.10)',
+  default: 'rgba(107,134,163,0.10)',
 }
 
 function sentimentToPercent(s: number | null): number {
@@ -38,7 +38,7 @@ function BarSegment({ score, index }: { score: number | null; index: number }) {
   const isMid  = score !== null && score >= -0.2 && score <= 0.2
   const isLow  = score !== null && score < -0.2
   const bg = isHigh
-    ? 'linear-gradient(to top, #2D7066, #5AADA0)'
+    ? 'linear-gradient(to top, #56748f, #8aa3bd)'
     : isMid
     ? 'linear-gradient(to top, #E8A030, #F5C870)'
     : isLow
@@ -51,7 +51,7 @@ function BarSegment({ score, index }: { score: number | null; index: number }) {
         {score !== null && (
           <div
             className="w-full rounded-full animate-bar-rise"
-            style={{ height: `${Math.max(pct, 8)}%`, background: bg, animationDelay: `${index * 70}ms`, boxShadow: isHigh ? '0 -4px 8px rgba(45,112,102,0.2)' : undefined }}
+            style={{ height: `${Math.max(pct, 8)}%`, background: bg, animationDelay: `${index * 70}ms`, boxShadow: isHigh ? '0 -4px 8px rgba(86,116,143,0.2)' : undefined }}
           />
         )}
       </div>
@@ -67,7 +67,7 @@ export default function InsightsPage() {
   useEffect(() => {
     if (!user) return
     setLoading(true)
-    getInsights(user.user_id)
+    getInsights()
       .then((data) => setInsights({
         weeklyMoods: data.weekly_moods,
         topTriggers: data.top_triggers,
@@ -80,7 +80,7 @@ export default function InsightsPage() {
   }, [user])
 
   const traj = {
-    improving: { icon: '↗', label: 'Improving', color: '#2D7066', bg: 'rgba(45,112,102,0.1)' },
+    improving: { icon: '↗', label: 'Improving', color: '#56748f', bg: 'rgba(86,116,143,0.1)' },
     declining:  { icon: '↘', label: 'Needs care', color: '#C4746B', bg: 'rgba(196,116,107,0.1)' },
     stable:     { icon: '→', label: 'Steady',     color: '#E8A030', bg: 'rgba(232,160,48,0.1)'  },
   }[sentimentTrajectory ?? 'stable'] ?? { icon: '→', label: 'Steady', color: '#E8A030', bg: 'rgba(232,160,48,0.1)' }
@@ -99,12 +99,12 @@ export default function InsightsPage() {
       {!loading && totalConversations === 0 && (
         <div className="text-center py-16 animate-scale-in">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-4"
-            style={{ background: 'linear-gradient(135deg, rgba(45,112,102,0.1), rgba(139,115,192,0.08))' }}>
+            style={{ background: 'linear-gradient(135deg, rgba(86,116,143,0.1), rgba(139,115,192,0.08))' }}>
             <svg width="36" height="36" viewBox="0 0 80 80" fill="none">
               <path d="M40 55 Q40 42 40 34" stroke="#3A6B42" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M40 44 Q28 36 24 26 Q36 28 40 40" fill="#2D7066" opacity="0.8" />
-              <path d="M40 38 Q52 30 56 20 Q44 24 40 36" fill="#4A9089" opacity="0.75" />
-              <path d="M40 34 Q40 22 36 14 Q46 18 44 30 Z" fill="#2D7066" opacity="0.7" />
+              <path d="M40 44 Q28 36 24 26 Q36 28 40 40" fill="#56748f" opacity="0.8" />
+              <path d="M40 38 Q52 30 56 20 Q44 24 40 36" fill="#6b86a3" opacity="0.75" />
+              <path d="M40 34 Q40 22 36 14 Q46 18 44 30 Z" fill="#56748f" opacity="0.7" />
               <circle cx="40" cy="13" r="5" fill="#E8A030" opacity="0.9" />
             </svg>
           </div>
@@ -118,7 +118,7 @@ export default function InsightsPage() {
           {/* Stats row */}
           <div className="grid grid-cols-3 gap-3">
             <div className="rounded-3xl p-4 text-center stat-card col-span-1"
-              style={{ background: 'linear-gradient(135deg, #2D7066 0%, #4A9089 100%)', boxShadow: '0 6px 20px rgba(45,112,102,0.28)' }}>
+              style={{ background: 'linear-gradient(135deg, #56748f 0%, #6b86a3 100%)', boxShadow: '0 6px 20px rgba(86,116,143,0.28)' }}>
               <div className="text-3xl font-bold text-white">{streakDays}</div>
               <div className="text-xs text-white/75 mt-0.5 font-medium">day streak 🔥</div>
             </div>
@@ -148,7 +148,7 @@ export default function InsightsPage() {
             <div className="flex justify-between mt-3 px-1">
               <span className="text-xs" style={{ color: '#C4746B' }}>Low</span>
               <span className="text-xs text-muted">Mood</span>
-              <span className="text-xs" style={{ color: '#2D7066' }}>High</span>
+              <span className="text-xs" style={{ color: '#56748f' }}>High</span>
             </div>
           </div>
 

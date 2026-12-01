@@ -29,7 +29,7 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen relative overflow-hidden flex items-center justify-center px-4 py-8"
-      style={{ background: 'linear-gradient(160deg, #EEF6F4 0%, #FAF7F2 50%, #F3EEF8 100%)' }}>
+      style={{ background: 'linear-gradient(160deg, #f0f3f7 0%, #FAF7F2 50%, #F3EEF8 100%)' }}>
 
       {/* Animated background blobs */}
       <div className="auth-blob-1" style={{ top: '-60px', right: '-100px' }} />
@@ -46,16 +46,16 @@ export default function RegisterPage() {
       </div>
       <div className="absolute bottom-20 right-16 animate-float-d1 opacity-20 pointer-events-none">
         <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
-          <ellipse cx="22" cy="12" rx="7" ry="11" fill="#2D7066" transform="rotate(-20 22 22)" />
-          <ellipse cx="22" cy="12" rx="7" ry="11" fill="#4A9089" transform="rotate(20 22 22)" />
-          <ellipse cx="22" cy="12" rx="7" ry="11" fill="#2D7066" transform="rotate(60 22 22)" />
+          <ellipse cx="22" cy="12" rx="7" ry="11" fill="#56748f" transform="rotate(-20 22 22)" />
+          <ellipse cx="22" cy="12" rx="7" ry="11" fill="#6b86a3" transform="rotate(20 22 22)" />
+          <ellipse cx="22" cy="12" rx="7" ry="11" fill="#56748f" transform="rotate(60 22 22)" />
         </svg>
       </div>
 
       <div className="w-full max-w-sm animate-slide-up relative z-10">
         <div className="text-center mb-7">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4 mx-auto"
-            style={{ background: 'linear-gradient(135deg, #8B73C0 0%, #2D7066 100%)', boxShadow: '0 8px 24px rgba(139,115,192,0.3)' }}>
+            style={{ background: 'linear-gradient(135deg, #8B73C0 0%, #56748f 100%)', boxShadow: '0 8px 24px rgba(139,115,192,0.3)' }}>
             <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
               <path d="M16 4 C16 4 24 10 24 18 C24 22.4 20.4 26 16 26 C11.6 26 8 22.4 8 18 C8 10 16 4 16 4Z"
                 fill="rgba(255,255,255,0.9)" />

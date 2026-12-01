@@ -26,7 +26,7 @@ function ModeChip({ mode, setMode }: { mode: 'friend' | 'therapy'; setMode: (m: 
           onClick={() => setMode(m)}
           className="px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200"
           style={mode === m
-            ? { background: 'linear-gradient(135deg, #2D7066, #4A9089)', color: 'white', boxShadow: '0 2px 8px rgba(45,112,102,0.3)' }
+            ? { background: 'linear-gradient(135deg, #56748f, #6b86a3)', color: 'white', boxShadow: '0 2px 8px rgba(86,116,143,0.3)' }
             : { color: '#7A7470' }}
         >
           {m === 'friend' ? 'Friend' : 'Therapy'}
@@ -54,7 +54,7 @@ export default function ChatPage() {
     setLoading(true)
 
     try {
-      const result = await sendMessage({ user_id: user.user_id, message: trimmed, mode, voice: voiceMode })
+      const result = await sendMessage({ message: trimmed, mode, voice: voiceMode })
       if (result.switch_recommendation === 'switch_to_therapy') setMode('therapy')
       else if (result.switch_recommendation === 'switch_to_friend') setMode('friend')
       addMessage({ id: (Date.now() + 1).toString(), role: 'assistant', content: result.response, timestamp: new Date(), emergency: result.emergency_detected })
@@ -114,7 +114,7 @@ export default function ChatPage() {
               onClick={() => { setVoiceMode(!voiceMode); if (voiceMode) cancelSpeaking() }}
               className="w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200"
               style={voiceMode
-                ? { background: 'linear-gradient(135deg, #2D7066, #4A9089)', boxShadow: '0 2px 8px rgba(45,112,102,0.3)', color: 'white' }
+                ? { background: 'linear-gradient(135deg, #56748f, #6b86a3)', boxShadow: '0 2px 8px rgba(86,116,143,0.3)', color: 'white' }
                 : { background: 'rgba(229,225,217,0.6)', color: '#7A7470' }}
               title={voiceMode ? 'Voice on' : 'Voice off'}
             >
@@ -134,7 +134,7 @@ export default function ChatPage() {
             {/* Floating plant illustration */}
             <div className="relative mb-6">
               <div className="absolute inset-0 rounded-full blur-2xl opacity-20"
-                style={{ background: 'radial-gradient(circle, #2D7066 0%, transparent 70%)', width: '120px', height: '120px', top: '-10px', left: '-10px' }} />
+                style={{ background: 'radial-gradient(circle, #56748f 0%, transparent 70%)', width: '120px', height: '120px', top: '-10px', left: '-10px' }} />
               <div className="relative animate-float">
                 <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
                   {/* Pot */}
@@ -144,11 +144,11 @@ export default function ChatPage() {
                   {/* Stem */}
                   <path d="M40 55 Q40 42 40 34" stroke="#3A6B42" strokeWidth="2.5" strokeLinecap="round" />
                   {/* Left leaf */}
-                  <path d="M40 44 Q28 36 24 26 Q36 28 40 40" fill="#2D7066" opacity="0.9" />
+                  <path d="M40 44 Q28 36 24 26 Q36 28 40 40" fill="#56748f" opacity="0.9" />
                   {/* Right leaf */}
-                  <path d="M40 38 Q52 30 56 20 Q44 24 40 36" fill="#4A9089" opacity="0.85" />
+                  <path d="M40 38 Q52 30 56 20 Q44 24 40 36" fill="#6b86a3" opacity="0.85" />
                   {/* Top leaf */}
-                  <path d="M40 34 Q40 22 36 14 Q46 18 44 30 Z" fill="#2D7066" opacity="0.8" />
+                  <path d="M40 34 Q40 22 36 14 Q46 18 44 30 Z" fill="#56748f" opacity="0.8" />
                   {/* Small flower */}
                   <circle cx="40" cy="13" r="5" fill="#E8A030" opacity="0.9" />
                   <circle cx="40" cy="13" r="2.5" fill="#F5C870" />
@@ -168,7 +168,7 @@ export default function ChatPage() {
                   key={prompt}
                   onClick={() => handleSend(prompt)}
                   className="px-4 py-2 rounded-full text-xs font-medium text-sage-dark transition-all duration-200 hover:scale-105 active:scale-95"
-                  style={{ background: 'rgba(45,112,102,0.08)', border: '1px solid rgba(45,112,102,0.15)' }}
+                  style={{ background: 'rgba(86,116,143,0.08)', border: '1px solid rgba(86,116,143,0.15)' }}
                 >
                   {prompt}
                 </button>
@@ -193,7 +193,7 @@ export default function ChatPage() {
           )}
           <div className="flex-1 flex items-end rounded-3xl px-4 py-2.5 transition-all duration-200"
             style={{ background: 'rgba(239,235,226,0.7)', border: '1.5px solid transparent' }}
-            onFocus={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,254,249,0.95)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(45,112,102,0.3)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 0 0 4px rgba(45,112,102,0.07)' }}
+            onFocus={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,254,249,0.95)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(86,116,143,0.3)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 0 0 4px rgba(86,116,143,0.07)' }}
             onBlur={(e) => { (e.currentTarget as HTMLElement).style.background = 'rgba(239,235,226,0.7)'; (e.currentTarget as HTMLElement).style.borderColor = 'transparent'; (e.currentTarget as HTMLElement).style.boxShadow = 'none' }}>
             <textarea
               ref={inputRef}
@@ -210,7 +210,7 @@ export default function ChatPage() {
             onClick={() => handleSend(input)}
             disabled={!input.trim() || loading}
             className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 disabled:opacity-40"
-            style={{ background: 'linear-gradient(135deg, #2D7066 0%, #4A9089 100%)', boxShadow: '0 4px 12px rgba(45,112,102,0.3)' }}
+            style={{ background: 'linear-gradient(135deg, #56748f 0%, #6b86a3 100%)', boxShadow: '0 4px 12px rgba(86,116,143,0.3)' }}
           >
             <svg viewBox="0 0 24 24" fill="white" className="w-4 h-4" style={{ marginLeft: '1px' }}>
               <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />

@@ -21,6 +21,6 @@ export const useAuthStore = create<AuthStore>()(
       setUser: (user) => set({ user }),
       logout: () => set({ user: null }),
     }),
-    { name: 'mindcare-auth' }
+    { name: 'mindwell-auth' }
   )
 )

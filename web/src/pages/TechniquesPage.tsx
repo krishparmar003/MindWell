@@ -11,9 +11,9 @@ function BreathingExercise() {
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   const phaseConfig: Record<BreathPhase, { label: string; duration: number; next: BreathPhase; color: string }> = {
-    inhale: { label: 'Breathe in...', duration: 4, next: 'hold', color: '#2D7066' },
+    inhale: { label: 'Breathe in...', duration: 4, next: 'hold', color: '#56748f' },
     hold:   { label: 'Hold...', duration: 7, next: 'exhale', color: '#8B73C0' },
-    exhale: { label: 'Breathe out...', duration: 8, next: 'inhale', color: '#4A9089' },
+    exhale: { label: 'Breathe out...', duration: 8, next: 'inhale', color: '#6b86a3' },
     rest:   { label: 'Ready when you are', duration: 0, next: 'inhale', color: '#7A7470' },
   }
 
@@ -54,9 +54,9 @@ function BreathingExercise() {
               ? <span className="text-3xl font-light tabular-nums" style={{ color: cfg.color }}>{count}</span>
               : <svg width="36" height="36" viewBox="0 0 80 80" fill="none">
                   <path d="M40 55 Q40 42 40 34" stroke="#3A6B42" strokeWidth="3" strokeLinecap="round" />
-                  <path d="M40 44 Q28 36 24 26 Q36 28 40 40" fill="#2D7066" opacity="0.85" />
-                  <path d="M40 38 Q52 30 56 20 Q44 24 40 36" fill="#4A9089" opacity="0.8" />
-                  <path d="M40 34 Q40 22 36 14 Q46 18 44 30 Z" fill="#2D7066" opacity="0.75" />
+                  <path d="M40 44 Q28 36 24 26 Q36 28 40 40" fill="#56748f" opacity="0.85" />
+                  <path d="M40 38 Q52 30 56 20 Q44 24 40 36" fill="#6b86a3" opacity="0.8" />
+                  <path d="M40 34 Q40 22 36 14 Q46 18 44 30 Z" fill="#56748f" opacity="0.75" />
                   <circle cx="40" cy="13" r="5" fill="#E8A030" opacity="0.9" />
                 </svg>
             }
@@ -71,7 +71,7 @@ function BreathingExercise() {
         className="px-10 py-3.5 rounded-full font-semibold text-sm transition-all duration-200"
         style={running
           ? { background: 'rgba(196,116,107,0.1)', color: '#C4746B', border: '1.5px solid rgba(196,116,107,0.25)' }
-          : { background: 'linear-gradient(135deg, #2D7066, #4A9089)', color: 'white', boxShadow: '0 6px 18px rgba(45,112,102,0.3)' }}>
+          : { background: 'linear-gradient(135deg, #56748f, #6b86a3)', color: 'white', boxShadow: '0 6px 18px rgba(86,116,143,0.3)' }}>
         {running ? 'Stop' : 'Start breathing'}
       </button>
     </div>
@@ -95,7 +95,7 @@ function CBTRecord() {
     return (
       <div className="text-center py-6 animate-scale-in">
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4"
-          style={{ background: 'linear-gradient(135deg, rgba(45,112,102,0.12), rgba(139,115,192,0.1))' }}>
+          style={{ background: 'linear-gradient(135deg, rgba(86,116,143,0.12), rgba(139,115,192,0.1))' }}>
           <span className="text-2xl">✨</span>
         </div>
         <p className="font-semibold text-warmtext text-lg mb-1">Well done</p>
@@ -116,7 +116,7 @@ function CBTRecord() {
         {CBT_STEPS.map((_, i) => (
           <div key={i} className="h-1.5 flex-1 rounded-full transition-all duration-300"
             style={i <= step
-              ? { background: 'linear-gradient(90deg, #2D7066, #4A9089)' }
+              ? { background: 'linear-gradient(90deg, #56748f, #6b86a3)' }
               : { background: 'rgba(229,225,217,0.6)' }} />
         ))}
       </div>
@@ -130,14 +130,14 @@ function CBTRecord() {
         placeholder="Write here..."
         className="w-full rounded-2xl px-4 py-3 text-sm text-warmtext outline-none resize-none placeholder:text-muted/50"
         style={{ background: 'rgba(239,235,226,0.5)', border: '1.5px solid rgba(229,225,217,0.8)', transition: 'all 0.2s' }}
-        onFocus={(e) => { e.target.style.borderColor = 'rgba(45,112,102,0.35)'; e.target.style.boxShadow = '0 0 0 4px rgba(45,112,102,0.07)' }}
+        onFocus={(e) => { e.target.style.borderColor = 'rgba(86,116,143,0.35)'; e.target.style.boxShadow = '0 0 0 4px rgba(86,116,143,0.07)' }}
         onBlur={(e) => { e.target.style.borderColor = 'rgba(229,225,217,0.8)'; e.target.style.boxShadow = 'none' }}
       />
       <button
         onClick={() => { if (step < CBT_STEPS.length - 1) setStep(step + 1); else setDone(true) }}
         disabled={!answers[current.key]?.trim()}
         className="mt-4 w-full rounded-2xl py-3.5 text-sm font-semibold disabled:opacity-40 transition-all duration-200"
-        style={{ background: 'linear-gradient(135deg, #2D7066, #4A9089)', color: 'white', boxShadow: '0 4px 14px rgba(45,112,102,0.28)' }}>
+        style={{ background: 'linear-gradient(135deg, #56748f, #6b86a3)', color: 'white', boxShadow: '0 4px 14px rgba(86,116,143,0.28)' }}>
         {step < CBT_STEPS.length - 1 ? 'Continue →' : 'Complete ✓'}
       </button>
     </div>
@@ -196,7 +196,7 @@ function MindfulnessTimer() {
               style={{ transition: 'stroke-dashoffset 1s linear' }} />
             <defs>
               <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#2D7066" />
+                <stop offset="0%" stopColor="#56748f" />
                 <stop offset="100%" stopColor="#8B73C0" />
               </linearGradient>
             </defs>
@@ -213,7 +213,7 @@ function MindfulnessTimer() {
         <button
           onClick={() => setRunning((r) => !r)}
           className="px-8 py-3.5 rounded-full text-sm font-semibold transition-all duration-200"
-          style={{ background: 'linear-gradient(135deg, #2D7066, #4A9089)', color: 'white', boxShadow: '0 4px 14px rgba(45,112,102,0.28)' }}>
+          style={{ background: 'linear-gradient(135deg, #56748f, #6b86a3)', color: 'white', boxShadow: '0 4px 14px rgba(86,116,143,0.28)' }}>
           {running ? 'Pause' : seconds === total ? 'Begin' : 'Resume'}
         </button>
         {seconds !== total && (
@@ -235,7 +235,7 @@ function GratitudeJournal() {
   const [items, setItems] = useState(['', '', ''])
   const [saved, setSaved] = useState(false)
   const [entries, setEntries] = useState<GratitudeEntry[]>(() => {
-    try { return JSON.parse(localStorage.getItem('mindcare-gratitude') ?? '[]') } catch { return [] }
+    try { return JSON.parse(localStorage.getItem('mindwell-gratitude') ?? localStorage.getItem('mindcare-gratitude') ?? '[]') } catch { return [] }
   })
 
   function handleSave() {
@@ -244,7 +244,7 @@ function GratitudeJournal() {
     const entry: GratitudeEntry = { date: new Date().toLocaleDateString('en-IN'), items: filled }
     const updated = [entry, ...entries].slice(0, 5)
     setEntries(updated)
-    localStorage.setItem('mindcare-gratitude', JSON.stringify(updated))
+    localStorage.setItem('mindwell-gratitude', JSON.stringify(updated))
     setSaved(true)
     setTimeout(() => { setSaved(false); setItems(['', '', '']) }, 1800)
   }
@@ -258,7 +258,7 @@ function GratitudeJournal() {
         {items.map((val, i) => (
           <div key={i} className="flex items-center gap-3">
             <div className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold text-white"
-              style={{ background: 'linear-gradient(135deg, #2D7066, #8B73C0)' }}>{i + 1}</div>
+              style={{ background: 'linear-gradient(135deg, #56748f, #8B73C0)' }}>{i + 1}</div>
             <input
               value={val}
               onChange={(e) => { const n = [...items]; n[i] = e.target.value; setItems(n) }}
@@ -273,8 +273,8 @@ function GratitudeJournal() {
         disabled={saved || items.every((i) => !i.trim())}
         className="w-full rounded-2xl py-3.5 text-sm font-semibold transition-all duration-300 disabled:opacity-40"
         style={saved
-          ? { background: 'rgba(45,112,102,0.1)', color: '#2D7066', border: '1.5px solid rgba(45,112,102,0.2)' }
-          : { background: 'linear-gradient(135deg, #2D7066, #4A9089)', color: 'white', boxShadow: '0 4px 14px rgba(45,112,102,0.28)' }}>
+          ? { background: 'rgba(86,116,143,0.1)', color: '#56748f', border: '1.5px solid rgba(86,116,143,0.2)' }
+          : { background: 'linear-gradient(135deg, #56748f, #6b86a3)', color: 'white', boxShadow: '0 4px 14px rgba(86,116,143,0.28)' }}>
         {saved ? '✓ Saved — beautiful' : 'Save today\'s gratitude'}
       </button>
       {entries.length > 0 && (
@@ -303,8 +303,8 @@ function GratitudeJournal() {
 const CARDS = [
   {
     id: 'breathing', title: 'Breathing', subtitle: '4-7-8 technique',
-    grad: 'linear-gradient(135deg, #2D7066 0%, #5AADA0 100%)',
-    glow: 'rgba(45,112,102,0.25)',
+    grad: 'linear-gradient(135deg, #56748f 0%, #8aa3bd 100%)',
+    glow: 'rgba(86,116,143,0.25)',
     component: BreathingExercise,
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">

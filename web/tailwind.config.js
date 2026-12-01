@@ -5,10 +5,10 @@ export default {
     extend: {
       colors: {
         sage: {
-          DEFAULT: '#2D7066',
-          light: '#E6F2F0',
-          mid: '#4A9089',
-          dark: '#1F5249',
+          DEFAULT: '#56748f',
+          light: '#ebf0f5',
+          mid: '#6b86a3',
+          dark: '#3d5570',
         },
         marigold: {
           DEFAULT: '#E8A030',
@@ -39,10 +39,10 @@ export default {
       boxShadow: {
         'card': '0 2px 16px rgba(30,27,22,0.07), 0 1px 3px rgba(30,27,22,0.04)',
         'card-hover': '0 8px 32px rgba(30,27,22,0.12), 0 2px 8px rgba(30,27,22,0.06)',
-        'glow-sage': '0 0 24px rgba(45,112,102,0.22)',
+        'glow-sage': '0 0 24px rgba(86,116,143,0.22)',
         'glow-marigold': '0 0 24px rgba(232,160,48,0.28)',
         'inset-top': 'inset 0 1px 0 rgba(255,255,255,0.6)',
-        'bubble-user': '0 4px 16px rgba(45,112,102,0.25)',
+        'bubble-user': '0 4px 16px rgba(86,116,143,0.25)',
         'bubble-ai': '0 2px 12px rgba(30,27,22,0.06)',
       },
       animation: {
