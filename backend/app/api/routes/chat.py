@@ -32,15 +32,16 @@ from app.services.pattern_service import analyse_patterns, update_user_triggers
 from app.services.llm_service import get_companion_response
 from app.core.config import settings
 from app.core.database import get_db
+from app.api.deps import get_current_user
 
-logger = logging.getLogger("mindcare.chat")
+logger = logging.getLogger("mindwell.chat")
 router = APIRouter(prefix="/chat", tags=["chat"])
 
 
 # ── Schemas ───────────────────────────────────────────────────────────────────
 
 class ChatRequest(BaseModel):
-    user_id: str
+    # NOTE: no user_id here on purpose. The user is identified by the login token, not by the client.
     message: str
     mode: str = "friend"            # "friend" | "therapy"
     response_time_s: Optional[float] = None   # seconds since last message
@@ -59,7 +60,6 @@ class ChatResponse(BaseModel):
 
 
 class ModeUpdateRequest(BaseModel):
-    user_id: str
     mode: str   # "friend" | "therapy"
 
 
@@ -74,16 +74,6 @@ class HistoryResponse(BaseModel):
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
-
-async def _get_user(user_id: str, db: AsyncSession) -> UserProfile:
-    result = await db.execute(
-        select(UserProfile).where(UserProfile.user_id == user_id)
-    )
-    user = result.scalar_one_or_none()
-    if not user:
-        raise HTTPException(status_code=404, detail="User not found")
-    return user
-
 
 async def _get_recent_logs(user_id: str, db: AsyncSession, limit: int = 20) -> list[ConversationLog]:
     result = await db.execute(
@@ -114,9 +104,14 @@ async def _recalculate_baseline(user: UserProfile, db: AsyncSession) -> Optional
 # ── Routes ────────────────────────────────────────────────────────────────────
 
 @router.post("/message", response_model=ChatResponse)
-async def send_message(payload: ChatRequest, db: AsyncSession = Depends(get_db)):
+async def send_message(
+    payload: ChatRequest,
+    user: UserProfile = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """
     Core chat endpoint. Single entry point for all user messages.
+    The caller's identity comes from the login token (get_current_user).
     """
     start = time.time()
 
@@ -124,7 +119,7 @@ async def send_message(payload: ChatRequest, db: AsyncSession = Depends(get_db))
     if check_emergency(payload.message):
         log = ConversationLog(
             conversation_id=str(uuid.uuid4()),
-            user_id=payload.user_id,
+            user_id=user.user_id,
             user_message=payload.message,
             ai_response=get_emergency_response(),
             timestamp=datetime.utcnow(),
@@ -147,9 +142,8 @@ async def send_message(payload: ChatRequest, db: AsyncSession = Depends(get_db))
             switch_reason=None,
         )
 
-    # 2. Load user profile + recent history
-    user = await _get_user(payload.user_id, db)
-    recent_logs = await _get_recent_logs(payload.user_id, db)
+    # 2. Load recent history (user already loaded + verified from the token)
+    recent_logs = await _get_recent_logs(user.user_id, db)
 
     # Update mode on user profile
     user.active_mode = payload.mode
@@ -212,7 +206,7 @@ async def send_message(payload: ChatRequest, db: AsyncSession = Depends(get_db))
     conv_id = str(uuid.uuid4())
     log = ConversationLog(
         conversation_id=conv_id,
-        user_id=payload.user_id,
+        user_id=user.user_id,
         user_message=payload.message,
         ai_response=ai_response,
         timestamp=datetime.utcnow(),
@@ -254,21 +248,29 @@ async def send_message(payload: ChatRequest, db: AsyncSession = Depends(get_db))
 
 
 @router.patch("/mode", status_code=status.HTTP_200_OK)
-async def update_mode(payload: ModeUpdateRequest, db: AsyncSession = Depends(get_db)):
+async def update_mode(
+    payload: ModeUpdateRequest,
+    user: UserProfile = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
     """User explicitly switches between Friend and Therapy mode."""
     if payload.mode not in ("friend", "therapy"):
         raise HTTPException(status_code=400, detail="mode must be 'friend' or 'therapy'")
-    user = await _get_user(payload.user_id, db)
     user.active_mode = payload.mode
     user.updated_at = datetime.utcnow()
     await db.commit()
     return {"active_mode": payload.mode}
 
 
-@router.get("/history/{user_id}", response_model=list[HistoryResponse])
-async def get_history(user_id: str, limit: int = 50, db: AsyncSession = Depends(get_db)):
-    """Return paginated conversation history for a user."""
-    logs = await _get_recent_logs(user_id, db, limit=limit)
+@router.get("/history", response_model=list[HistoryResponse])
+async def get_history(
+    limit: int = 50,
+    user: UserProfile = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """Return the conversation history of the logged-in user only."""
+    limit = max(1, min(limit, 200))
+    logs = await _get_recent_logs(user.user_id, db, limit=limit)
     return [
         HistoryResponse(
             conversation_id=l.conversation_id,

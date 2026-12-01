@@ -11,7 +11,7 @@ from app.core.config import settings
 from app.models.user_profile import UserProfile
 from app.models.conversation_log import ConversationLog
 
-logger = logging.getLogger("mindcare.llm")
+logger = logging.getLogger("mindwell.llm")
 
 # ── Mental health knowledge encoded as behavioural instructions ─────────────
 MENTAL_HEALTH_KNOWLEDGE = """

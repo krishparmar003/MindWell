@@ -10,12 +10,12 @@ class Settings(BaseSettings):
     # env_ignore_empty: a blank line like `GROQ_API_KEY=` in .env is treated as "not set"
     model_config = SettingsConfigDict(env_file=ROOT_DIR / ".env", env_ignore_empty=True, extra="ignore")
 
-    APP_NAME: str = "MindCare API"
+    APP_NAME: str = "MindWell API"
     VERSION: str = "0.1.0"
     DEBUG: bool = False
 
     # Database (default = local SQLite file, fine for development)
-    DATABASE_URL: str = "sqlite+aiosqlite:///./mindcare.db"
+    DATABASE_URL: str = "sqlite+aiosqlite:///./mindwell.db"
 
     # Auth
     SECRET_KEY: str = "change-me-in-production"
