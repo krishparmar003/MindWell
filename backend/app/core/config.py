@@ -24,8 +24,10 @@ class Settings(BaseSettings):
 
     # LLM provider: Groq (only)
     GROQ_API_KEY: str = ""
-    LLM_MODEL: str = "llama-3.3-70b-versatile"        # normal chat
-    LLM_VOICE_MODEL: str = "llama-3.1-8b-instant"     # voice mode (faster)
+    LLM_MODEL: str = "openai/gpt-oss-120b"            # normal chat
+    LLM_VOICE_MODEL: str = "openai/gpt-oss-20b"       # voice mode (faster)
+    # Comma-separated. If the main model fails (retired, no access, rate-limited...) these are tried in order.
+    LLM_FALLBACK_MODELS: str = "openai/gpt-oss-20b,llama-3.3-70b-versatile,llama-3.1-8b-instant"
     LLM_MAX_TOKENS: int = 400
     LLM_TIMEOUT_S: float = 30.0
 
