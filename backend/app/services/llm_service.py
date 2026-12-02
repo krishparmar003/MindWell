@@ -4,6 +4,7 @@ Builds a system prompt from the user's profile + recent history,
 then calls the model and returns the response text.
 """
 import logging
+import re
 from typing import Optional
 
 from groq import AsyncGroq, AuthenticationError
@@ -35,8 +36,51 @@ Nothing else. No other content.
 """
 
 
+# ── Reply-language detection ────────────────────────────────────────────────
+# Models often drift into English even when the user writes Hinglish (Hindi in English letters),
+# especially when earlier replies in the history were English. So we detect the user's latest message
+# and add one explicit, per-reply instruction at the END of the system prompt.
+_ROMAN_HINDI = {
+    "hai", "hain", "nahi", "nahin", "kya", "kyu", "kyun", "kyon", "mujhe", "mera", "meri", "mere", "tum", "tumhe",
+    "aap", "aapko", "bahut", "boht", "bohot", "bhot", "aaj", "kal", "kuch", "koi", "kaam", "karna", "karne", "kar",
+    "raha", "rahi", "rahe", "hu", "hoon", "tha", "thi", "bhi", "par", "lekin", "aur", "toh", "abhi", "dost", "ghar",
+    "din", "raat", "mat", "hoga", "hogi", "chahiye", "lagta", "lagti", "lag", "accha", "achha", "theek", "thik",
+    "yaar", "bhai", "sab", "apna", "apni", "thoda", "zyada", "jyada", "dil", "dukhi", "udaas", "pareshan", "neend",
+    "samajh", "baat", "kaise", "kaisa", "kaisi", "mujhko", "unhe", "usne", "isliye", "kyunki", "sirf", "bas", "wala",
+}
+
+
+def detect_reply_style(message: str) -> str:
+    """Returns 'devanagari', 'hinglish' or 'english' based on the user's latest message."""
+    if re.search(r"[\u0900-\u097F]", message):
+        return "devanagari"
+    words = re.findall(r"[a-zA-Z']+", message.lower())
+    hits = sum(1 for w in words if w in _ROMAN_HINDI)
+    if hits >= 2 or (hits >= 1 and len(words) <= 3):
+        return "hinglish"
+    return "english"
+
+
+_STYLE_RULES = {
+    "hinglish": (
+        "LANGUAGE FOR THIS REPLY (overrides everything above, and the language of earlier replies):\n"
+        "The user's latest message is Hinglish (Hindi written in English letters). Reply in natural, casual Hinglish "
+        "in English letters, like a close friend would. Do NOT reply in English. Do NOT use Devanagari script. "
+        "Tone example: \"Samajh sakta hu, aaj ka din kaafi bhaari lag raha hai. Kya hua?\""
+    ),
+    "devanagari": (
+        "LANGUAGE FOR THIS REPLY (overrides everything above):\n"
+        "The user's latest message is in Hindi (Devanagari script). Reply in simple, warm Hindi in Devanagari script."
+    ),
+    "english": (
+        "LANGUAGE FOR THIS REPLY (overrides everything above):\n"
+        "The user's latest message is in English. Reply in English."
+    ),
+}
+
+
 def build_system_prompt(user: UserProfile, recent_history: list[ConversationLog],
-                        sentiment_change: Optional[float]) -> str:
+                        sentiment_change: Optional[float], latest_message: str = "") -> str:
     name = (user.full_name or "").split()[0] if user.full_name else ""
     name_ref = name if name else "them"
 
@@ -87,6 +131,9 @@ WHAT YOU KNOW:
 {MENTAL_HEALTH_KNOWLEDGE}
 {SAFETY_RULE}"""
 
+    if latest_message.strip():
+        prompt += "\n" + _STYLE_RULES[detect_reply_style(latest_message)]
+
     return prompt
 
 
@@ -122,7 +169,7 @@ async def get_companion_response(
         raise RuntimeError("GROQ_API_KEY is not set")
 
     client = AsyncGroq(api_key=settings.GROQ_API_KEY, timeout=settings.LLM_TIMEOUT_S)
-    system_prompt = build_system_prompt(user, recent_history, sentiment_change)
+    system_prompt = build_system_prompt(user, recent_history, sentiment_change, user_message)
 
     # Build proper multi-turn conversation history
     messages: list[dict] = [{"role": "system", "content": system_prompt}]
