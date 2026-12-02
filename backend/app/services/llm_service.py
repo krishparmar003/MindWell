@@ -6,7 +6,7 @@ then calls the model and returns the response text.
 import logging
 from typing import Optional
 
-from groq import AsyncGroq
+from groq import AsyncGroq, AuthenticationError
 from app.core.config import settings
 from app.models.user_profile import UserProfile
 from app.models.conversation_log import ConversationLog
@@ -90,6 +90,27 @@ WHAT YOU KNOW:
     return prompt
 
 
+def _candidate_models(voice: bool) -> list[str]:
+    """Main model first, then the fallbacks (duplicates removed, order kept)."""
+    primary = settings.LLM_VOICE_MODEL if voice else settings.LLM_MODEL
+    fallbacks = [m.strip() for m in settings.LLM_FALLBACK_MODELS.split(",") if m.strip()]
+    seen, out = set(), []
+    for m in [primary, *fallbacks]:
+        if m and m not in seen:
+            seen.add(m); out.append(m)
+    return out
+
+
+def _request_params(model: str, messages: list[dict]) -> dict:
+    params: dict = {"model": model, "messages": messages, "max_completion_tokens": settings.LLM_MAX_TOKENS}
+    if model.startswith("openai/gpt-oss"):
+        # gpt-oss are reasoning models: "thinking" tokens count toward the limit, so keep thinking short
+        # and leave enough room, otherwise the visible answer can come back empty.
+        params["reasoning_effort"] = "low"
+        params["max_completion_tokens"] = max(settings.LLM_MAX_TOKENS, 1500)
+    return params
+
+
 async def get_companion_response(
     user: UserProfile,
     user_message: str,
@@ -100,12 +121,7 @@ async def get_companion_response(
     if not settings.GROQ_API_KEY:
         raise RuntimeError("GROQ_API_KEY is not set")
 
-    client = AsyncGroq(
-        api_key=settings.GROQ_API_KEY,
-        timeout=settings.LLM_TIMEOUT_S,
-    )
-
-    model = settings.LLM_VOICE_MODEL if voice else settings.LLM_MODEL
+    client = AsyncGroq(api_key=settings.GROQ_API_KEY, timeout=settings.LLM_TIMEOUT_S)
     system_prompt = build_system_prompt(user, recent_history, sentiment_change)
 
     # Build proper multi-turn conversation history
@@ -114,17 +130,25 @@ async def get_companion_response(
         messages.append({"role": "user", "content": log.user_message})
         if log.ai_response:
             messages.append({"role": "assistant", "content": log.ai_response})
-
-    # Append the current user message
     messages.append({"role": "user", "content": user_message})
 
-    response = await client.chat.completions.create(
-        model=model,
-        max_tokens=settings.LLM_MAX_TOKENS,
-        messages=messages,
-    )
-
-    text = (response.choices[0].message.content or "").strip()
-    if not text:
-        raise RuntimeError(f"Empty response from model {model}")
-    return text
+    candidates = _candidate_models(voice)
+    last_exc: Exception | None = None
+    for model in candidates:
+        try:
+            response = await client.chat.completions.create(**_request_params(model, messages))
+            choice = response.choices[0]
+            text = (choice.message.content or "").strip()
+            if not text:
+                raise RuntimeError(f"Empty answer from {model} (finish_reason={choice.finish_reason})")
+            if model != candidates[0]:
+                logger.warning("Main model failed; answered with fallback model %s", model)
+            return text
+        except AuthenticationError:
+            # Wrong/expired API key: trying other models cannot help.
+            logger.error("Groq rejected the API key (401). Check GROQ_API_KEY.")
+            raise
+        except Exception as exc:
+            logger.error("Groq model %s failed: %s: %s", model, type(exc).__name__, exc)
+            last_exc = exc
+    raise last_exc or RuntimeError("No LLM model configured")
