@@ -1,0 +1,45 @@
+Copyright (c) 2026 Krish Parmar. All Rights Reserved.
+
+MindWell (the "Software"), including its source code, user interface design, text,
+graphics, prompts and documentation, is the exclusive property of Krish Parmar
+(the "Owner"). The Software is made publicly VISIBLE for viewing only. No license
+or permission to use it is granted.
+
+1. RESTRICTIONS
+Without prior written permission from the Owner, you may NOT:
+  a) copy, reproduce, download or store the Software, except as described in section 2;
+  b) modify, adapt, translate, or create derivative works based on the Software;
+  c) distribute, publish, sublicense, sell, rent, lend, or make the Software available
+     to anyone else, including by uploading it to another repository, website or service;
+  d) use the Software for any purpose, commercial or noncommercial, including running,
+     deploying, hosting, or offering it (or anything based on it) as a product or service;
+  e) use the name "MindWell", its logo or branding;
+  f) use the Software, or any part of it, to train or fine-tune machine learning models;
+  g) remove or alter copyright notices, or present the Software or any part of it as
+     your own work.
+
+2. EXCEPTIONS
+The restrictions above do not limit:
+  a) the rights that GitHub's Terms of Service give to other users to view and fork
+     public repositories using GitHub's own features; and
+  b) any rights you have under applicable law that cannot be waived by license,
+     such as fair use or fair dealing.
+
+3. PERMISSION REQUESTS
+To ask for permission, contact the Owner through the GitHub profile that owns this
+repository. Permission is valid only if given in writing by the Owner.
+
+4. THIRD-PARTY COMPONENTS
+The Software depends on third-party open-source libraries that are installed
+separately (see requirements.txt and web/package.json). Those libraries remain under
+their own licenses. This license does not apply to them.
+
+5. ENFORCEMENT
+Any use of the Software that is not expressly permitted in writing by the Owner
+infringes the Owner's copyright. The Owner may take any action available under law,
+including copyright takedown notices.
+
+6. NO WARRANTY
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+TO THE FULLEST EXTENT PERMITTED BY LAW, THE OWNER IS NOT LIABLE FOR ANY CLAIM OR
+DAMAGES ARISING FROM THE SOFTWARE OR ITS USE.
